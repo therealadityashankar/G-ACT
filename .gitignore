@@ -24,9 +24,6 @@ dist/
 build/
 *.egg
 
-# ── Cloned dependencies (install via: uv pip install -e lerobot/) ─────────────
-lerobot/
-
 # ── macOS / editor artifacts ───────────────────────────────────────────────────
 .DS_Store
 .AppleDouble
