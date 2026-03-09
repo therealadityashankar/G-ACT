@@ -1,0 +1,36 @@
+# ── Large data & generated outputs ────────────────────────────────────────────
+training_data/
+training_data.zip
+episode_videos/
+outputs/
+sanity_results/
+overhead.mp4
+test_render.png
+
+# ── Model weights (large binaries — download separately) ──────────────────────
+*.pt
+*.ts
+*.mlpackage
+*.mlmodel
+models/so101-segmentation-model/weights/
+
+# ── Python environments ────────────────────────────────────────────────────────
+.venv/
+.venv312/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ── Cloned dependencies (install via: uv pip install -e lerobot/) ─────────────
+lerobot/
+
+# ── macOS / editor artifacts ───────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.claude/
+
+# ── Scratch files ──────────────────────────────────────────────────────────────
+abc.py

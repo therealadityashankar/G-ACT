@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gact"
+version = "0.1.0"
+description = "G-ACT: Generalized Action Chunking Transformer with pluggable perception backbones for sim-to-real transfer"
+requires-python = ">=3.12"
+dependencies = [
+    # Core ML
+    "torch==2.10.0",
+    "torchvision==0.25.0",
+    "numpy",
+    "scipy",
+    "tqdm",
+
+    # Vision / perception backbones
+    "ultralytics==8.4.21",          # YOLO segmentation + FastSAM
+    "open-clip-torch==3.3.0",       # MobileCLIP-S1
+    "transformers>=4.52",           # Depth Anything V2 (HuggingFace)
+    "timm",                         # backbone dependency
+    "opencv-python",
+    "Pillow",
+
+    # CoreML (macOS only — required for FastSAM CoreML export)
+    "coremltools==9.0",
+
+    # LeRobot (installed as editable from ./lerobot/)
+    # Run: uv pip install -e lerobot/
+    # "lerobot @ file:lerobot",
+
+    # Simulation
+    "mujoco==3.5.0",
+
+    # HuggingFace ecosystem
+    "huggingface_hub",
+    "safetensors",
+    "datasets",
+    "accelerate",
+
+    # Utilities
+    "matplotlib",
+    "psutil",
+    "python-dotenv",
+    "pyaml",
+    "polars",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["gact*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
