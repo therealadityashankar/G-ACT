@@ -299,7 +299,7 @@ class SegmentationBackbone(nn.Module):
                 if cls_id < self.num_classes:
                     # Resize mask to match input image resolution
                     mask_resized = F.interpolate(
-                        mask.unsqueeze(0).unsqueeze(0),
+                        mask.float().unsqueeze(0).unsqueeze(0),
                         size=(H, W),
                         mode="bilinear",
                         align_corners=False,
